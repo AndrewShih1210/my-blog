@@ -6,6 +6,15 @@ body.site-unified.homepage .hero img{height:480px}
 body.site-unified.homepage .invite h2{color:white}
 body.site-unified.homepage .button{min-height:48px}
 body.homepage .anchor-alias,body.homepage footer[id]{scroll-margin-top:110px}
+body.homepage h1 .hero-learning-tagline{font-size:.43em;line-height:1.5;letter-spacing:0;margin-top:18px}
+body.homepage .identity-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+body.homepage .identity-art{margin:0;min-width:0;border:1px solid #dbe3ee;border-radius:12px;background:#fff;overflow:hidden}
+body.homepage .identity-art:first-child{grid-column:1/-1}
+body.homepage .identity-art img{display:block;width:100%;height:auto;object-fit:contain}
+body.homepage .identity-art figcaption{display:block;padding:22px}
+body.homepage .identity-art h3{margin:0 0 12px}
+body.homepage .identity-art p{color:#475569;line-height:1.8}
+@media(max-width:700px){body.homepage .identity-gallery-grid{grid-template-columns:1fr}}
 body.homepage .skip:focus{position:fixed;z-index:1100}
 @media(max-width:1080px){body.site-unified.homepage .hero img{height:440px}}
 @media(max-width:700px){body.site-unified.homepage .hero img{height:310px}}
