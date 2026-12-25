@@ -1,14 +1,14 @@
 :root {
-  --app-bg: #f5f7fb;
+  --app-bg: #faf9f4;
   --surface: #ffffff;
-  --surface-soft: #f8faff;
+  --surface-soft: #fff8ec;
   --text: #172033;
   --muted: #697386;
   --border: #dfe4ec;
   --border-strong: #c9d1dd;
-  --blue: #1463df;
-  --blue-dark: #0d4fb8;
-  --blue-soft: #eaf2ff;
+  --blue: #00695d;
+  --blue-dark: #104838;
+  --blue-soft: #e2ede6;
   --teal: #0ab9ad;
   --coral: #ff654f;
   --danger: #d94c3d;
@@ -253,7 +253,7 @@ svg { display: block; }
 .track-area { position: relative; overflow: hidden; background-image: repeating-linear-gradient(90deg, transparent 0, transparent calc(10% - 1px), #e2e6ed calc(10% - 1px), #e2e6ed 10%); }
 .track-row { height: 36px; position: relative; border-bottom: 1px solid #edf0f5; }
 .track-row.selected { background: rgba(20,99,223,.035); }
-.clip { position: absolute; top: 7px; height: 22px; min-width: 24px; border: 0; border-radius: 5px; background: linear-gradient(90deg, #1463df, #1672ef); color: white; font-size: 10px; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 11px; text-align: left; box-shadow: 0 1px 2px rgba(13,79,184,.25); }
+.clip { position: absolute; top: 7px; height: 22px; min-width: 24px; border: 0; border-radius: 5px; background: linear-gradient(90deg, #00695d, #1672ef); color: white; font-size: 10px; font-weight: 650; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 11px; text-align: left; box-shadow: 0 1px 2px rgba(13,79,184,.25); }
 .clip::after { content: ""; position: absolute; right: 2px; top: 7px; width: 7px; height: 7px; background: white; transform: rotate(45deg); opacity: .9; }
 .track-row:nth-child(2n) .clip { background: linear-gradient(90deg, #0baea4, #10c7b9); }
 .playhead { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--coral); z-index: 5; pointer-events: none; }
@@ -318,7 +318,7 @@ dialog::backdrop { background: rgba(20,31,50,.52); backdrop-filter: blur(2px); }
   .app { display: none; }
   .mobile-gate {
     min-height: 100vh; padding: 44px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; background: radial-gradient(circle at 50% 25%, #ffffff 0, #f4f8ff 48%, #eaf2ff 100%);
+    text-align: center; background: radial-gradient(circle at 50% 25%, #ffffff 0, #f4f8ff 48%, #e2ede6 100%);
   }
   .mobile-logo { width: 72px; height: 72px; display: grid; place-items: center; margin-bottom: 22px; color: var(--blue); background: white; border: 1px solid #cfe0fb; border-radius: 18px; box-shadow: 0 14px 38px rgba(20,99,223,.14); }
   .mobile-logo svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }

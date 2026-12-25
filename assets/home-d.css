@@ -1,0 +1,60 @@
+body{--ink-ux:#112f45;--sea:#00695d;background:#faf9f4;color:var(--ink-ux)}
+main .hero{padding:clamp(30px,4vw,60px) 0;gap:clamp(25px,4vw,60px)}
+main .hero>*{min-width:0}
+main .hero .identity{border-left:3px solid #bf8534;padding-left:14px;color:var(--ink-ux);font-weight:700}
+main .hero h1{font-family:Georgia,"Noto Serif TC","PMingLiU",serif;font-size:clamp(32px,4.25vw,57px);line-height:1.24;letter-spacing:-.025em;color:var(--ink-ux);margin:22px 0 16px}
+main .hero h1 span{display:block;color:var(--sea)}
+main .hero h1 .hero-learning-tagline{font:600 17px/1.55 "Microsoft JhengHei",sans-serif;color:#805518;margin-top:12px;letter-spacing:.02em}
+main .hero .lead{font-size:17px;line-height:1.78;color:#304859}
+main .hero .role{font-size:15px;line-height:1.65;color:#435969}
+main .hero .actions{display:flex;flex-flow:row wrap;align-items:center;gap:14px 24px;margin-top:22px}
+main .hero .actions .button{background:var(--sea);color:white;border-radius:6px;padding:13px 21px;min-height:46px}
+main .hero .actions .button:hover{background:#104838}
+main .hero .actions a[href^="mailto"]{order:3;flex-basis:100%;font-size:15px;overflow-wrap:anywhere;color:var(--sea)}
+main .hero figure{margin:0;box-shadow:9px 10px 0 #e2ede6;border-radius:8px}
+main .hero figure figcaption{background:var(--ink-ux);color:#fff;border:0;gap:12px}
+main .hero figcaption strong{color:#fff}
+
+
+main .pathways .path{background:#fff;border-top:3px solid var(--sea);border-radius:0;padding:22px;min-width:0}
+main .pathways .path:nth-child(2){border-top-color:#bf8534}
+main .pathways .path:last-child{border-top-color:var(--ink-ux)}
+main .pathways .path:hover{background:#eef6f2}
+main .path .num{font:italic 26px Georgia;color:var(--sea)}
+main .block h2{color:var(--ink-ux)}
+main a:focus-visible,summary:focus-visible{outline:3px solid #bb7015;outline-offset:4px}
+@media(max-width:900px){
+ main .hero{grid-template-columns:1fr}
+ main .hero figure img{height:auto;aspect-ratio:4/3}
+ main .pathways{display:grid;grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ main .hero h1{font-size:clamp(28px,8.7vw,40px)}
+ main .hero .lead{font-size:16px}
+ main .hero .actions{gap:12px}
+ main .hero .actions .button{padding:12px 14px}
+ main .hero figure{box-shadow:5px 6px 0 #e2ede6}
+}
+.steps{display:flex;gap:6px;margin:20px 0;flex-wrap:wrap}
+.steps button{flex:1;padding:13px 5px;min-width:66px;color:white;background:none;border:1px solid #87abae;border-radius:5px;cursor:pointer;font:600 16px Georgia,serif}
+.steps button[aria-pressed=true]{background:#acf0ce;color:#103346}
+
+main.variant-d{background:linear-gradient(#fff8ec,#faf9f5 900px)}
+.variant-d .hero figure{box-shadow:9px 10px #dfc69e}
+.variant-d .hero .role{border-color:#b67b34}
+.sources{display:flex;justify-content:space-around;border-block:1px solid #bfaa88;flex-wrap:wrap;margin:0 0 42px}
+.sources a{padding:16px 8px;color:#16493e;font-weight:700;text-align:center}
+.sources a:hover{text-decoration:underline}
+#studio{display:grid;grid-template-columns:4fr 5fr;background:#113544;color:white;padding:clamp(18px,4vw,52px);gap:4vw;border-radius:12px;align-items:center;margin-bottom:38px;scroll-margin-top:100px}
+#studio small{letter-spacing:.14em;color:#efd098}
+#studio h2{color:white;font:700 clamp(28px,3vw,44px)/1.3 Georgia,"PMingLiU",serif;margin:16px 0}
+#studio select,#studio button{cursor:pointer;font-size:16px;min-height:46px}
+#studio select{display:block;width:100%;margin-top:6px;padding:8px;border:1px solid #779995;background:#173f4e;color:white;border-radius:5px}
+.exercise{background:#fffaf1;border-radius:8px;padding:clamp(18px,2vw,32px);color:#133245}
+.exercise b,.exercise a{color:#026453}
+.exercise h3{font-size:21px;margin:14px 0}
+.exercise button{display:block;width:100%;text-align:left;background:white;color:#173547;border:1px solid #b3c5bf;margin:8px 0;padding:10px;border-radius:5px}
+.exercise button:hover,.exercise button[aria-pressed=true]{border-color:#00695d;background:#dbf3eb}
+.exercise p{min-height:3.5em;color:#624622}
+#studio :focus-visible{outline:3px solid #ce8b35;outline-offset:2px}
+@media(max-width:900px){#studio{grid-template-columns:minmax(0,1fr)}.sources a{flex:1 1 50%}#studio select{min-width:0;max-width:100%}}
