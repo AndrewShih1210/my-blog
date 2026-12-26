@@ -58,3 +58,8 @@ main.variant-d{background:linear-gradient(#fff8ec,#faf9f5 900px)}
 .exercise p{min-height:3.5em;color:#624622}
 #studio :focus-visible{outline:3px solid #ce8b35;outline-offset:2px}
 @media(max-width:900px){#studio{grid-template-columns:minmax(0,1fr)}.sources a{flex:1 1 50%}#studio select{min-width:0;max-width:100%}}
+.profile-shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.profile-shorts a{display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid currentColor;border-radius:14px;font-weight:700;text-decoration:none}
+.profile-shorts img{width:38%;height:auto;border-radius:8px}
+.profile-shorts a:is(:hover,:focus-visible) span{text-decoration:underline}
+@media(max-width:700px){.profile-shorts{grid-template-columns:1fr}}
