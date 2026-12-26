@@ -1179,5 +1179,83 @@ window.CERTIFICATE_ITEMS = [
         "issuerEn":  "Oracle",
         "issuedDate":  "2013-06-05",
         "year":  "2013"
+    },
+    {
+        "id": "cert-097",
+        "sort": 97,
+        "image": "./items/item-097.png",
+        "originalFile": "【發表】2026-12-18_中國測驗學會_不同能力學生與生成式AI協作歷程滯後序列分析與認知網絡分析之結構差異.png",
+        "titleZh": "2026-12-18｜不同能力學生與生成式AI協作歷程滯後序列分析與認知網絡分析之結構差異",
+        "titleEn": "2026-12-18 | Student–AI collaboration across ability levels: Lag sequential and epistemic network analyses",
+        "categoryKey": "presentation",
+        "issuerZh": "中國測驗學會",
+        "issuerEn": "Chinese Association of Psychological Testing",
+        "issuedDate": "2026-12-18",
+        "year": "2026"
+    },
+    {
+        "id": "cert-098",
+        "sort": 98,
+        "image": "./items/item-098.png",
+        "originalFile": "【發表】2026-12-18_中國測驗學會_生成式AI輔助中文學術寫作使用行為與深度寫作能力之關聯.png",
+        "titleZh": "2026-12-18｜生成式AI輔助中文學術寫作使用行為與深度寫作能力之關聯",
+        "titleEn": "2026-12-18 | Generative AI use in Chinese academic writing and deep writing skills",
+        "categoryKey": "presentation",
+        "issuerZh": "中國測驗學會",
+        "issuerEn": "Chinese Association of Psychological Testing",
+        "issuedDate": "2026-12-18",
+        "year": "2026"
+    },
+    {
+        "id": "cert-099",
+        "sort": 99,
+        "image": "./items/item-099.png",
+        "originalFile": "【發表】2026-12-19_中國測驗學會_青年數位健康素養與社群媒體過度依賴之改善干預研究.png",
+        "titleZh": "2026-12-19｜青年數位健康素養與社群媒體過度依賴之改善干預研究",
+        "titleEn": "2026-12-19 | An intervention for youth digital health literacy and social media overreliance",
+        "categoryKey": "presentation",
+        "issuerZh": "中國測驗學會",
+        "issuerEn": "Chinese Association of Psychological Testing",
+        "issuedDate": "2026-12-19",
+        "year": "2026"
+    },
+    {
+        "id": "cert-100",
+        "sort": 100,
+        "image": "./items/item-100.png",
+        "originalFile": "【發表】2026-12-18_中國測驗學會_生成式AI在國小臺語教學應用的趨勢與使用量.png",
+        "titleZh": "2026-12-18｜生成式AI在國小臺語教學應用的趨勢與使用量",
+        "titleEn": "2026-12-18 | Trends in generative AI use in elementary Taiwanese language teaching",
+        "categoryKey": "presentation",
+        "issuerZh": "中國測驗學會",
+        "issuerEn": "Chinese Association of Psychological Testing",
+        "issuedDate": "2026-12-18",
+        "year": "2026"
+    },
+    {
+        "id": "cert-101",
+        "sort": 101,
+        "image": "./items/item-101.png",
+        "originalFile": "【發表】2026-12-09_國立高雄師範大學_具即時視覺簡報之多代理人AI教學情境模擬系統設計與實作.png",
+        "titleZh": "2026-12-09｜具即時視覺簡報之多代理人AI教學情境模擬系統設計與實作",
+        "titleEn": "2026-12-09 | Multi-agent AI teaching simulation with real-time visual presentations",
+        "categoryKey": "presentation",
+        "issuerZh": "國立高雄師範大學",
+        "issuerEn": "National Kaohsiung Normal University",
+        "issuedDate": "2026-12-09",
+        "year": "2026"
+    },
+    {
+        "id": "cert-102",
+        "sort": 102,
+        "image": "./items/item-102.png",
+        "originalFile": "【發表】2026-12-09_國立高雄師範大學_國小聽損學生AI適性聽能訓練研究計畫.png",
+        "titleZh": "2026-12-09｜國小聽損學生AI適性聽能訓練研究計畫",
+        "titleEn": "2026-12-09 | Adaptive AI auditory training for elementary students with hearing loss",
+        "categoryKey": "presentation",
+        "issuerZh": "國立高雄師範大學",
+        "issuerEn": "National Kaohsiung Normal University",
+        "issuedDate": "2026-12-09",
+        "year": "2026"
     }
 ];
