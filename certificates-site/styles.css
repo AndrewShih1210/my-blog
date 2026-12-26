@@ -407,7 +407,9 @@ section[id] { scroll-margin-top: 108px; }
 }
 @media (max-width: 960px) {
   body { padding-top: 108px; }
-  .hero-grid, .stats { grid-template-columns: 1fr; }
+  .hero-grid, .stats { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { overflow-wrap: anywhere; }
+  .hero-grid .button { max-width: 100%; white-space: normal; }
   .topbar, .section-head, .modal-top { display: block; }
   .topnav { margin-top: 12px; }
   .modal-close { margin-top: 10px; }
