@@ -25,16 +25,75 @@ def link_or_text(text: str, href: str | None) -> str:
     return safe_text
 
 
+def research_page(item, lang):
+    return "../" + item["slug"] + ("/index.html" if lang == "zh" else "/index_en.html")
+
+
+def event_info(item, lang):
+    if lang == "zh":
+        return item["date"], item["venue"]
+    return {
+        "2026年12月9日": ("December 9, 2026", "2026 Self-Directed Learning Festival and AI-Enabled Teaching and Learning Conference, Tainan, Taiwan"),
+        "2026年12月18日-19日": ("December 18–19, 2026", "2026 Annual Meeting of the Chinese Association of Psychological Testing, Taichung, Taiwan"),
+    }[item["date"]]
+
+
+def generate_detail(item, lang):
+    zh = lang == "zh"
+    def tr(a, b):
+        return a if zh else b
+    name = tr("index.html", "index_en.html")
+    template = (next(ROOT.glob("13-*/")) / name).read_text(encoding="utf-8")
+    style = re.search(r"<style>.*?</style>", template, re.S)[0]
+    header = re.search(r"<header .*?</header>", template, re.S)[0]
+    title = escape(tr(item["title"], item["translation"]))
+    tags, question, method, discussion = map(escape, item["detail"][lang])
+    summary = escape(item["summary"][lang])
+    base = "https://andrewshih1210.github.io/my-blog/" + item["slug"] + "/"
+    apa = tr("apa.html", "apa_en.html")
+    kind = tr("海報發表", "Poster presentation") if item["kind"] == "poster" else tr("論文發表", "Paper presentation")
+    date, venue = event_info(item, lang)
+    topics = "".join(f"<li>{tag}</li>" for tag in re.split("、|, ", tags))
+    html = f"""<!doctype html>
+<html lang="{tr('zh-Hant','en')}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | {tr('施育廷','Yu-Ting Shih')}</title>
+<meta name="description" content="{summary}">
+<link rel="canonical" href="{base}{name}">
+<link rel="alternate" hreflang="zh-Hant" href="{base}index.html">
+<link rel="alternate" hreflang="en" href="{base}index_en.html">
+{style}
+<link rel="stylesheet" href="../assets/site-shell.css"><script defer src="../assets/site-shell.js"></script>
+</head><body class="site-unified">{header}
+<main><section class="hero"><div class="wrap hero-grid">
+<article class="card"><p class="eyebrow">{tr('研究成果','Research')} · {kind}</p>
+<h1>{title}</h1><p class="lead">{question}</p>
+<div class="actions"><a class="button primary" href="../author-works/{name}">{tr('返回著作專區','All publications')}</a>
+<a class="button" href="../author-works/{apa}">{tr('APA清單','APA list')}</a></div></article>
+<article class="info-card"><h2>{tr('發表資訊','Presentation details')}</h2>
+<p class="muted">{escape(item['authors'])}<br>{date}<br>{escape(venue)}</p>
+<h3>{tr('關鍵主題','Key topics')}</h3><p class="muted">{tags}</p></article></div></section>
+<section class="section"><div class="wrap grid-2"><article class="card"><h2>{tr('文章簡述','Overview')}</h2><p>{summary}</p></article>
+<article class="card"><h2>{tr('研究重點','Research focus')}</h2><ul>{topics}</ul><p>{method}</p></article></div></section>
+<section class="section"><div class="wrap card"><h2>{tr('內容摘述','Research summary')}</h2><p>{discussion}</p></div></section></main>
+<footer class="wrap footer"><a href="../author-works/{name}">{tr('返回著作專區','All publications')}</a></footer></body></html>"""
+    folder = ROOT / item["slug"]
+    folder.mkdir(exist_ok=True)
+    (folder / name).write_text(html, encoding="utf-8")
+
+
 def citation(item: dict, lang: str) -> str:
     if item.get("titleOnly"):
         return f'<em lang="zh-Hant">{escape(item["title"])}</em>'
     label = {"journal": "", "paper": "【論文發表】", "poster": "【海報發表】"}[item["kind"]]
     title = escape(item["title"])
-    if item.get("source"):
-        title = link_or_text(item["title"], item["source"])
+    if item.get("slug"):
+        title = link_or_text(item["title"], research_page(item, lang))
     if lang == "en":
         label = {"journal": "", "paper": " [Paper presentation]", "poster": " [Poster presentation]"}[item["kind"]]
         title += " [" + escape(item["translation"]) + "]"
+        date, venue = event_info(item, lang)
+        return f'{escape(item["authors"])} ({date}). <em>{title}</em>{label}. {escape(venue)}.'
     return (f"{escape(item['authors'])}（{escape(item['date'])}）。"
             f"<em>{title}</em>{label}。{escape(item['venue'])}。")
 
@@ -53,8 +112,11 @@ def build_works_grid(data: dict, lang: str) -> str:
             target = parts if item["authors"].split("、")[0] == "施育廷" else coauthors
             summary = item.get("summary", {}).get(lang)
             detail = f'<p>{escape(summary)}</p>' if summary else ""
-            target.append(f'      <article class="work-card"><h3>{item["year"]}｜{heading}</h3>'
-                          f'<p>{citation(item, lang)}</p>{detail}</article>')
+            title = item["title"] if lang == "zh" else item["translation"]
+            date, venue = event_info(item, lang)
+            target.append(f'      <article class="work-card"><h3>{item["year"]}｜{escape(title)}</h3>'
+                          f'<p class="muted">{escape(item["authors"])} · {heading}<br>{date} · {escape(venue)}</p>{detail}'
+                          f'<a class="button" href="{research_page(item, lang)}">{button_text}</a></article>')
             continue
         payload = item[lang]
         page = item["pageZh"] if lang == "zh" else item["pageEn"]
@@ -157,6 +219,10 @@ def update_file(path: Path, start_marker: str, end_marker: str, replacement: str
 
 def main() -> None:
     data = load_data()
+    for item in data["works"]:
+        if item.get("slug"):
+            for lang in ("zh", "en"):
+                generate_detail(item, lang)
     update_file(
         ROOT / "author-works" / "index.html",
         "<!-- GENERATED_WORKS_GRID_ZH_START -->",
