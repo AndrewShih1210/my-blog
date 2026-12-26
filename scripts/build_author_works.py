@@ -25,10 +25,37 @@ def link_or_text(text: str, href: str | None) -> str:
     return safe_text
 
 
+def citation(item: dict, lang: str) -> str:
+    if item.get("titleOnly"):
+        return f'<em lang="zh-Hant">{escape(item["title"])}</em>'
+    label = {"journal": "", "paper": "【論文發表】", "poster": "【海報發表】"}[item["kind"]]
+    title = escape(item["title"])
+    if item.get("source"):
+        title = link_or_text(item["title"], item["source"])
+    if lang == "en":
+        label = {"journal": "", "paper": " [Paper presentation]", "poster": " [Poster presentation]"}[item["kind"]]
+        title += " [" + escape(item["translation"]) + "]"
+    return (f"{escape(item['authors'])}（{escape(item['date'])}）。"
+            f"<em>{title}</em>{label}。{escape(item['venue'])}。")
+
+
 def build_works_grid(data: dict, lang: str) -> str:
     button_text = "開啟成果頁" if lang == "zh" else "Open research page"
     parts: list[str] = []
+    coauthors = []
     for item in ordered_works(data):
+        if item.get("titleOnly"):
+            parts.append(f'      <article class="work-card"><h3>{citation(item, lang)}</h3></article>')
+            continue
+        if "kind" in item:
+            heading = {"journal": ("期刊論文", "Journal article"), "paper": ("論文發表", "Paper presentation"),
+                       "poster": ("海報發表", "Poster presentation")}[item["kind"]][lang == "en"]
+            target = parts if item["authors"].split("、")[0] == "施育廷" else coauthors
+            summary = item.get("summary", {}).get(lang)
+            detail = f'<p>{escape(summary)}</p>' if summary else ""
+            target.append(f'      <article class="work-card"><h3>{item["year"]}｜{heading}</h3>'
+                          f'<p>{citation(item, lang)}</p>{detail}</article>')
+            continue
         payload = item[lang]
         page = item["pageZh"] if lang == "zh" else item["pageEn"]
         pieces = [
@@ -43,6 +70,10 @@ def build_works_grid(data: dict, lang: str) -> str:
             )
         pieces.append("      </article>")
         parts.append("\n".join(pieces))
+    if coauthors:
+        heading = "共同作者研討會發表" if lang == "zh" else "Co-authored conference presentations"
+        parts.append(f'      <h2 style="grid-column:1/-1">{heading}</h2>')
+        parts.extend(coauthors)
     return "\n".join(parts)
 
 
@@ -81,6 +112,9 @@ def build_apa_groups(data: dict, lang: str) -> str:
             chunks.append(f"          <li>{patent_line}</li>")
 
         for item in works_by_year[year]:
+            if "kind" in item:
+                chunks.append(f"          <li>{citation(item, lang)}</li>")
+                continue
             payload = item[lang]
             page = item["pageZh"] if lang == "zh" else item["pageEn"]
             if lang == "zh":

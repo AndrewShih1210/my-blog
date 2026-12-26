@@ -1,5 +1,5 @@
 {
-  "updated": "2026-06-14",
+  "updated": "2026-12-24",
   "yearNotes": {
     "zh": {
       "2026": "專利與最新研究發表",
@@ -7,7 +7,7 @@
       "2018": "較早期虛擬助教與適性支持研究"
     },
     "en": {
-      "2026": "Patent and latest conference outputs",
+      "2026": "Patent, journal article and conference presentations",
       "2025": "AI education, agents, and assessment-related outputs",
       "2018": "Earlier virtual teaching assistant work"
     }
@@ -25,6 +25,13 @@
     "url": "https://tiponet.tipo.gov.tw/twpat5/twpatc/twpatkm?!!FRURLI918530"
   },
   "works": [
+    {"year":2026,"sort":-6,"kind":"journal","titleOnly":true,"title":"建構結合項目反應理論與生成式 AI 之高品質試題生成框架與虛擬學生效度驗證"},
+    {"year":2026,"sort":-5,"authors":"施育廷、李政軒","title":"不同能力學生與生成式AI協作歷程滯後序列分析與認知網絡分析之結構差異","translation":"Structural differences in how students of varying abilities collaborate with generative AI: Lag sequential analysis and epistemic network analysis","kind":"paper","date":"2026年12月18日-19日","venue":"2026中國測驗學會年會，臺中，臺灣","summary":{"zh":"研究以滯後序列分析與認知網絡分析比較學生與生成式AI協作的歷程。兩組網絡重心相近，但高能力組的連結較集中於需求理解、原型驗證與實作，低能力組則較分散於創意發想、驗證與操作試錯。","en":"Lag sequential analysis and epistemic network analysis compared how students collaborated with generative AI. Network centroids were close, but the higher-ability group focused more on understanding needs, testing prototypes and implementation. The lower-ability group showed more dispersed links involving ideation, testing and trial and error."},"source":"https://docs.google.com/presentation/d/1k0NJyFkTziY4U3SYaPQuFfgE830K9VPrznLLAsPVUSM/edit"},
+    {"year":2026,"sort":-4,"authors":"洪琪雅、廖國智、施育廷","title":"生成式AI輔助中文學術寫作使用行為與深度寫作能力之關聯","translation":"The relationship between generative AI use in Chinese academic writing and deep writing skills","kind":"paper","date":"2026年12月18日-19日","venue":"2026中國測驗學會年會，臺中，臺灣","summary":{"zh":"研究以分群與多元線性迴歸分析中文學術寫作經驗，探討來源核查、自我反思、洞察與寫作焦慮。模型解釋了深度寫作學習感受約53%的變異，這項指標反映學生自評，並非直接測得的寫作成績。","en":"The study used clustering and multiple linear regression to examine source checking, reflection, insight and anxiety in Chinese academic writing. The model explained about 53% of the variance in perceived deep writing learning, a self-report measure rather than a direct writing score."},"source":"https://docs.google.com/presentation/d/18-rcANRuCpg0Njf2wYxTAiQ7IUTUeApI/edit"},
+    {"year":2026,"sort":-3,"authors":"林芯語、蘇倖慧、黃子晴、施育廷","title":"青年數位健康素養與社群媒體過度依賴之改善干預研究","translation":"An intervention to improve digital health literacy and reduce overreliance on social media among young people","kind":"paper","date":"2026年12月18日-19日","venue":"2026中國測驗學會年會，臺中，臺灣","source":"https://docs.google.com/presentation/d/1uDs-bwW2iomFRK8uW5CZfDdo9lVHby8GMllR17qclj0/edit?usp=drive_link","summary":{"zh":"研究結合公開資料分析與臺灣12至21歲青年的問卷調查。受訪者多在晚間使用手機，維繫人際關係是重要動機。研究據此提出遊戲化離線挑戰與實體社交活動，並規劃以去識別化資料追蹤參與情形。","en":"The study combined public data analysis with a survey of young people aged 12 to 21 in Taiwan. Respondents used phones mainly in the evening, often to stay connected. The authors proposed offline challenges and in-person events, with a plan to track participation using de-identified data."}},
+    {"year":2026,"sort":-2,"authors":"廖國智、施育廷","title":"生成式 AI 在國小臺語教學應用的趨勢與使用量","translation":"Trends and usage of generative AI in elementary school Taiwanese language teaching","kind":"poster","date":"2026年12月18日-19日","venue":"2026中國測驗學會年會，臺中，臺灣","source":"https://drive.google.com/file/d/1BN3LvDeB25cNeTU37gjRlkZN4ImzoqO8/view?usp=drive_link","summary":{"zh":"本研究回顧語言教學文獻，探討生成式AI如何在國小臺語練習中提供即時回饋，協助學生察覺聲調及語用問題。研究提出後續教學模組規劃，著重學生如何監控理解、反思與自主練習。","en":"This literature review examines how real-time AI feedback could help elementary students notice tone and usage errors in Taiwanese. It outlines a teaching module for future research on self-monitoring, reflection and independent practice."}},
+    {"year":2026,"sort":-1,"authors":"施育廷、李政軒","title":"具即時視覺簡報之多代理人AI教學情境模擬系統設計與實作","translation":"Design and implementation of a multi-agent AI teaching simulation system with real-time visual presentations","kind":"paper","date":"2026年12月9日","venue":"2026自主學習節暨AI賦能教與學研討會，臺南，臺灣","summary":{"zh":"系統依對話脈絡調度多個AI角色輪流發言，允許教師介入，並將討論轉成即時簡報與互動畫布。簡報以分數迷思和月相概念示範視覺化教學，教學成效仍待評估。","en":"The system coordinates turns among AI agents, lets teachers intervene and turns dialogue into slides and interactive visuals. Demonstrations address misconceptions about fractions and phases of the Moon. Learning outcomes remain to be evaluated."},"source":"https://docs.google.com/presentation/d/102mUfWWhROJdO9pAOjjjIW8cqd-TOufgIxTR7NSmtus/edit"},
+    {"year":2026,"sort":0,"authors":"施育廷、張慧珊、廖國智","title":"國小聽損學生AI適性聽能訓練研究計畫","translation":"An AI-based adaptive auditory training research project for elementary school students with hearing loss","kind":"poster","date":"2026年12月9日","venue":"2026自主學習節暨AI賦能教與學研討會，臺南，臺灣","summary":{"zh":"本計畫擬將國小聽損學生隨機分派至機器人組與平板組，使用相同的適性訓練流程，每週30分鐘、共12週。訓練從熟悉語音逐步轉向陌生語音，預計比較學習表現、參與歷程與使用經驗。","en":"The proposed study randomly assigns elementary students with hearing loss to a robot or tablet group. Both groups would follow the same adaptive listening tasks for 30 minutes a week over 12 weeks, progressing from familiar to unfamiliar voices. Planned comparisons cover performance, participation and user experience."},"source":"https://drive.google.com/file/d/1dVjnW0T_oZOu6COWaEbnG3YxUFZMyeOg/view"},
     {
       "year": 2026,
       "sort": 1,
