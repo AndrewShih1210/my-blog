@@ -1257,5 +1257,18 @@ window.CERTIFICATE_ITEMS = [
         "issuerEn": "National Kaohsiung Normal University",
         "issuedDate": "2026-12-09",
         "year": "2026"
+    },
+    {
+        "id": "cert-103",
+        "sort": 103,
+        "image": "./items/item-103.png",
+        "originalFile": "【感謝狀】2026-12-20_獎金獵人_黃金校系計劃.png",
+        "titleZh": "獎金獵人｜黃金校系計劃感謝狀",
+        "titleEn": "Bounty Hunter | Certificate of Appreciation for the Golden Departments Program",
+        "categoryKey": "appreciation",
+        "issuerZh": "獎金獵人",
+        "issuerEn": "Bounty Hunter",
+        "issuedDate": "2026-12-20",
+        "year": "2026"
     }
 ];
