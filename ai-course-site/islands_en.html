@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Practice Islands | Yu-Ting Shih</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;--ink:#103849;--paper:#fffdf2;--sea:#77d6d8;--deep:#39acbf;--foam:#e0fffa;color:var(--ink);background:var(--paper);font:16px/1.6 "Microsoft JhengHei",sans-serif}
+body.night{--sea:#204d73;--deep:#09253e;--foam:#78b1ce;--paper:#112f42;--ink:#fff9db}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:14px 4vw}strong{font: bold 21px Georgia,serif}
+a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,nav a,.go{border:1px solid #79939a77;border-radius:30px;padding:8px 16px;background:transparent;font-weight:bold}
+button:hover,nav a:hover,.go:hover{box-shadow:0 0 0 2px currentColor}
+main{background:radial-gradient(ellipse at 24% 12%,var(--sea),var(--deep));padding:3vw 4vw;display:grid;grid-template-columns:1fr 320px;gap:3vw;align-items:center;min-height:calc(100svh - 140px)}
+#sea{position:relative;aspect-ratio:1.32;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='83' height='49'%3E%3Cpath d='M5 15q5 4 10 0t10 0M55 38h9' fill='none' stroke='white' opacity='.3'/%3E%3C/svg%3E")}
+#route{position:absolute;width:100%;height:100%;stroke:var(--foam);fill:none;stroke-width:3;stroke-dasharray:7 9;animation:sail 12s linear infinite}
+@keyframes sail{to{stroke-dashoffset:-160}}
+.stop{position:absolute;width:26%;transform:translate(-50%,-50%);border:none;padding:0;display:grid;justify-items:center;font-size:clamp(13px,1.2vw,19px)}
+.stop svg{width:100%;filter:drop-shadow(0 9px 5px #134b6340);transition:.3s}
+.stop:hover{box-shadow:none}
+.stop:hover svg,.stop[aria-pressed=true] svg{transform:translateY(-7px)}
+.stop span{background:var(--paper);padding:4px 12px;border-radius:16px;box-shadow:0 3px 0 #12374755;margin-top:-5%;z-index:1}
+.stop[aria-pressed=true] span,.go{background:#ffd16b;color:#123747}
+aside{background:var(--paper);padding:26px;border-radius:24px;box-shadow:0 14px 40px #052e4930}
+small{letter-spacing:2px;font-weight:bold}
+h1{font-size:28px;line-height:1.35;margin:15px 0}
+p{min-height:5em} .go{display:block;text-align:center;margin:18px 0}
+footer{padding:12px 4vw}progress{accent-color:#138377;width:120px}
+#sea.list{aspect-ratio:auto;display:grid;gap:10px}
+.list #route,.list svg{display:none}
+.list .stop{position:static;width:100%;transform:none}
+.list .stop span{width:100%;margin:0;text-align:left;padding:10px 18px}
+@media(max-width:900px){main{grid-template-columns:100%;min-height:auto}#sea{max-width:650px;width:100%;margin:auto}p{min-height:0}nav{gap:5px}nav a,button{font-size:14px;padding:8px 11px}}
+@media(max-width:560px){#sea:not(.list){aspect-ratio:1.04}.stop{width:31%;font-size:12px}.stop span{padding:3px 5px}aside{padding:18px}h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#route{animation:none}.stop svg{transition:none}}
+</style>
+<header><strong></strong><nav><button id="view"></button><button id="light"></button><a id="language"></a><a id="home"></a></nav></header>
+<main><div id="sea"><svg id="route" viewBox="0 0 800 600" preserveAspectRatio="none"><polyline/></svg></div>
+<aside aria-live="polite"><small></small><h1></h1><p></p><label><input type="checkbox"> <span></span></label><a class="go"></a><div class="row"><button id="prev"></button><button id="next"></button></div></aside></main>
+<footer><b>Yu-Ting Shih / 施育廷</b><div><output></output> <progress max="8"></progress></div></footer>
+<script src="islands.js"></script></html>

@@ -11,6 +11,10 @@ main .hero .actions{display:flex;flex-flow:row wrap;align-items:center;gap:14px 
 main .hero .actions .button{background:var(--sea);color:white;border-radius:6px;padding:13px 21px;min-height:46px}
 main .hero .actions .button:hover{background:#104838}
 main .hero .actions a[href^="mailto"]{order:3;flex-basis:100%;font-size:15px;overflow-wrap:anywhere;color:var(--sea)}
+.photo-tabs{display:flex;background:#fff}
+.photo-tabs button{flex:1;min-height:46px;font:inherit;font-size:14px;border:0;background:transparent;color:#184d45;cursor:pointer;padding:6px 2px}
+.photo-tabs button[aria-pressed=true]{background:#184d45;color:white}
+#field-notes .field-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#142f37}
 main .hero figure{margin:0;box-shadow:9px 10px 0 #e2ede6;border-radius:8px}
 main .hero figure figcaption{background:var(--ink-ux);color:#fff;border:0;gap:12px}
 main .hero figcaption strong{color:#fff}
